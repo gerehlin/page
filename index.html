@@ -61,14 +61,11 @@
         }
 
         .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
+            display: block;
             padding: 16px 20px;
             margin: 10px 0;
             border-radius: 16px;
-            text-decoration: none;
+            border: none;
             font-weight: 700;
             font-size: 16px;
             color: #fff;
@@ -76,6 +73,8 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
             font-family: 'Vazirmatn', 'B Mitra', sans-serif;
+            width: 100%;
+            text-align: center;
         }
 
         .btn:hover {
@@ -99,21 +98,6 @@
             background: linear-gradient(135deg, #db2777, #9d174d);
         }
 
-        .btn-icon {
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .btn-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
         .footer-note {
             color: rgba(255, 255, 255, 0.25);
             font-size: 13px;
@@ -130,49 +114,40 @@
         <p class="subtitle">به فروشگاه ما خوش آمدید 👋</p>
         <p class="subtitle2">برای عضویت، روی پیام‌رسان مدنظرتان کلیک کنید</p>
 
-        <!-- تلگرام -->
-        <a class="btn btn-telegram" href="tg://resolve?domain=Gerehlin">
-            <span class="btn-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="تلگرام">
-            </span>
+        <button class="btn btn-telegram" onclick="openLink('https://t.me/Gerehlin')">
             کانال تلگرام
-        </a>
+        </button>
 
-        <!-- روبیکا -->
-        <a class="btn btn-rubika" href="https://rubika.ir/Gerehlin">
-            <span class="btn-icon">
-                <img src="https://rubika.ir/Assets/Images/logo.svg" alt="روبیکا">
-            </span>
+        <button class="btn btn-rubika" onclick="openLink('https://rubika.ir/Gerehlin')">
             کانال روبیکا
-        </a>
+        </button>
 
-        <!-- بله -->
-        <a class="btn btn-ble" href="https://ble.ir/Gerehlin">
-            <span class="btn-icon">
-                <img src="https://ble.ir/favicon.ico" alt="بله">
-            </span>
+        <button class="btn btn-ble" onclick="openLink('https://ble.ir/Gerehlin')">
             کانال بله
-        </a>
+        </button>
 
-        <!-- ایتا -->
-        <a class="btn btn-eitaa" href="https://eitaa.com/Gerehlin">
-            <span class="btn-icon">
-                <img src="https://eitaa.com/favicon.ico" alt="ایتا">
-            </span>
+        <button class="btn btn-eitaa" onclick="openLink('https://eitaa.com/Gerehlin')">
             کانال ایتا
-        </a>
+        </button>
 
         <p class="footer-note">همراه ما باشید ✨</p>
     </div>
 
     <script>
-        // اگر لینک تلگرام باز نشد، به نسخه وب هدایت کن
-        document.querySelector('.btn-telegram').addEventListener('click', function(e) {
-            window.location.href = 'tg://resolve?domain=Gerehlin';
-            setTimeout(function() {
-                window.location.href = 'https://t.me/Gerehlin';
-            }, 2000);
-        });
+        function openLink(url) {
+            window.open(url, '_blank');
+            
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            if (/android|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent)) {
+                if (url.includes('t.me')) {
+                    window.location.href = 'tg://resolve?domain=Gerehlin';
+                    setTimeout(function() {
+                        window.location.href = url;
+                    }, 3000);
+                }
+            }
+        }
     </script>
 
 </body>
